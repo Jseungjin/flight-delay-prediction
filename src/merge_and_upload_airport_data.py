@@ -164,7 +164,7 @@ run_git(["git", "config", "user.name", "Jseungjin"])
 run_git([
     "git", "config",
     "user.email",
-    "네_GitHub_이메일"
+    "128967357+Jseungjin@users.noreply.github.com"
 ])
 
 
