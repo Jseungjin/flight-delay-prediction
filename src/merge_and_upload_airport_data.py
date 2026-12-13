@@ -1,8 +1,8 @@
 
 import pandas as pd
-from google.colab import userdata
 import subprocess
 import os
+from pathlib import Path
 
 
 # ==========================================
@@ -79,31 +79,13 @@ if failed_urls:
 # 4. GitHub 저장소 복제
 # ==========================================
 
-token = userdata.get("GH_TOKEN")
+# Get the repository root directory
+repo_path = Path(__file__).resolve().parent.parent
 
-repo_url = (
-    f"https://{token}@github.com/"
-    "Jseungjin/flight-delay-prediction.git"
-)
+if not (repo_path / ".git").exists():
+    raise RuntimeError("Git repository was not found.")
 
-repo_path = "/content/flight-delay-prediction"
-
-if not os.path.exists(repo_path):
-
-    result = subprocess.run(
-        ["git", "clone", repo_url, repo_path],
-        capture_output=True,
-        text=True
-    )
-
-    if result.returncode != 0:
-        print(result.stderr.replace(token, "[TOKEN]"))
-        raise RuntimeError("저장소 복제 실패")
-
-    print("저장소 복제 성공!")
-
-else:
-    print("기존 저장소 폴더 사용")
+print(f"Git repository confirmed: {repo_path}")
 
 
 # ==========================================
@@ -154,7 +136,6 @@ def run_git(command):
 
     return result
 
-
 # ==========================================
 # 7. Git 작성자 설정
 # ==========================================
@@ -184,7 +165,9 @@ run_git([
 
 status = run_git([
     "git", "status",
-    "--porcelain"
+    "--porcelain",
+    "--",
+    "data/processed/merged_airport_data.csv"
 ])
 
 if status.stdout.strip():
@@ -207,7 +190,7 @@ else:
 
 run_git([
     "git", "push",
-    "origin", "main"
+    "origin", "HEAD"
 ])
 
 print("\nGitHub 업로드 완료!")
