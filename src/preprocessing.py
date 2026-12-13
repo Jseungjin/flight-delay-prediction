@@ -403,7 +403,7 @@ def save_preprocessed_data(
 if __name__ == "__main__":
 
     # Set project paths based on the current script location
-    BASE_DIR = Path(__file__).resolve().parent
+    BASE_DIR = Path(__file__).resolve().parent.parent
 
     # URL of the original dataset stored on GitHub
     data_url = (

@@ -160,7 +160,7 @@ def threshold_tuning(
 # ==========================================
 
 # Set project paths based on the current script location
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Define the directory containing preprocessed datasets
 DATA_PATH = BASE_DIR / "data" / "processed" / "preprocessed"
