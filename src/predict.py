@@ -41,20 +41,20 @@ def create_input_dataframe(
     input_dataframe = pd.DataFrame({
         'departure_airport': [departure_airport],
         'airline': [airline],
-        'flight_date': [flight_date],
+        "flight_date": pd.to_datetime(flight_date).strftime("%Y%m%d"),
         'destination': [destination],
         'flight_category': [flight_category],
-        'scheduled_departure_time': [scheduled_departure_time]
+        'scheduled_departure_time': scheduled_departure_time.strftime("%H:%M")
     })
 
     # Return the input DataFrame
     return input_dataframe
 
 
-def read_csv_file(file_path):
+def read_csv_file(file):
 
     # Load flight information from a CSV file
-    df = pd.read_csv(file_path)
+    df = pd.read_csv(file)
 
     # Return the loaded DataFrame
     return df
@@ -84,7 +84,7 @@ def preprocessing(dataset, encoder):
 
     # Remove the original date column because it is not used as a model feature
     dataset_featured = dataset_featured.drop(
-    columns=["flight_date"]
+        columns=["flight_date"]
     )
 
     # Define categorical features for One-Hot Encoding
@@ -181,11 +181,10 @@ def predict_from_manual_input(
 # 7. Predict from CSV
 # ==========================================
 
-def predict_from_csv(model, encoder, file_path):
-
+def predict_from_csv(model, encoder, file):
 
     # Load flight information from the CSV file
-    dataset = read_csv_file(file_path)
+    dataset = read_csv_file(file)
 
     # Apply the same preprocessing steps used during model training
     preprocessed_dataset = preprocessing(dataset, encoder)
