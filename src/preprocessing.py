@@ -99,6 +99,7 @@ def create_features(dataset):
         format="%Y%m%d"
     )
 
+
     # Convert the scheduled departure time to datetime format
     dataset["scheduled_departure_time"] = pd.to_datetime(
         dataset["scheduled_departure_time"].astype(str),
