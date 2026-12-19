@@ -1,34 +1,42 @@
-Data Source
+# Data Sources
 
-1. Dataset Information
+This document describes the data and image sources used in the Flight Delay Prediction project.
 
-Dataset Name: 국토교통부_항공기 출도착현황_20250421
+## 1. Flight Dataset Information
 
-Provider: 국토교통부
+- **Dataset Name:** 국토교통부_항공기 출도착현황_20250421
+- **Provider:** 국토교통부
+- **Data Platform:** 공공데이터포털
+- **Dataset ID:** 15092485
 
-Data Platform: 공공데이터포털
+## 2. Flight Data Source
 
-Dataset ID: 15092485
+- **Public Data Portal:** [https://www.data.go.kr/data/15092485/fileData.do](https://www.data.go.kr/data/15092485/fileData.do)
+- **Original Source:** [https://www.airportal.go.kr/airport/aircraftInfo.do](https://www.airportal.go.kr/airport/aircraftInfo.do)
 
-2. Data Source
+## 3. Data Collection
 
-Public Data Portal: https://www.data.go.kr/data/15092485/fileData.do
+- **Data Format:** Excel (.xlsx)
+- **Data Collection Method:** Manual Download
+- **Data Collection Period:** December 2025 – November 2026
+- **Airports Covered:** 14 domestic airports in South Korea
 
-Original Source: https://www.airportal.go.kr/airport/aircraftInfo.do
+## 4. Data Usage
 
-3. Data Collection
+This dataset is used for exploratory data analysis, feature engineering, and machine learning model development for domestic flight delay and cancellation prediction.
 
-Data Format: Excel (.xlsx)
+The original downloaded files are stored in `data/raw/`. Raw data is preserved without modification.
 
-Data Collection Method: Manual Download
+## 5. Banner Image Source
 
-Data Collection Period: 2026
+- **File:** `assets/airport_banner.jpg`
+- **Platform:** Pixabay
+- **Image URL:** [Virgin Airline Sky Flight Air](https://pixabay.com/photos/virgin-airline-sky-flight-air-2721333/)
 
-4. Data Usage
+The image is used as the banner image in the Streamlit application.
 
-This dataset is used for exploratory data analysis, feature engineering, and machine learning model development for flight departure delay prediction.
+## 6. Notes
 
-5. Notes
-
-The original downloaded files are stored in data/raw/.
-Raw data is preserved without modification.
+- Flight data is collected from publicly available sources.
+- The original raw data files are preserved separately from processed datasets.
+- The banner image is sourced from Pixabay. Please refer to the original image page for its applicable license and usage conditions.
