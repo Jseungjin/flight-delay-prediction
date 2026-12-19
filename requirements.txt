@@ -1,0 +1,14 @@
+Data Processing
+
+pandas
+numpy
+
+Machine Learning
+
+scikit-learn
+scipy
+joblib
+
+Web Application
+
+streamlit
