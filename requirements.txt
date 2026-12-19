@@ -1,14 +1,11 @@
-Data Processing
-
+# Data Processing
 pandas
 numpy
 
-Machine Learning
-
+# Machine Learning
 scikit-learn
 scipy
 joblib
 
-Web Application
-
+# Web Application
 streamlit
